@@ -1,0 +1,97 @@
+<div id="new-year-quiz-embed" style="max-width: 600px; margin: 20px auto; font-family: sans-serif; border: 2px solid #d32f2f; border-radius: 12px; overflow: hidden;">
+    <div style="background: #d32f2f; color: white; padding: 15px; text-align: center;">
+        <h2 style="margin: 0;">🧨 农历新年习俗知识挑战</h2>
+    </div>
+    <div id="quiz-body" style="padding: 20px; background: #fff8f8;">
+        <p id="q-text" style="font-size: 1.1em; font-weight: bold; color: #333;"></p>
+        <div id="options-box" style="display: grid; gap: 10px;"></div>
+        <div id="q-feedback" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+        <button id="next-q-btn" style="display: none; width: 100%; margin-top: 15px; padding: 10px; background: #d32f2f; color: white; border: none; border-radius: 5px; cursor: pointer;">下一题</button>
+    </div>
+    <div id="result-screen" style="display: none; padding: 30px; text-align: center; background: #fff8f8;">
+        <h3 style="color: #d32f2f;">🎊 恭喜完成！</h3>
+        <p>你的得分：<span id="final-score-val" style="font-size: 2em; font-weight: bold; color: #d32f2f;">0</span> / 30</p>
+        <button onclick="location.reload()" style="padding: 10px 20px; background: #d32f2f; color: white; border: none; border-radius: 5px; cursor: pointer;">重新开始</button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const data = [
+        { q: "“除夕”中的“除”字是什么意思？", a: ["除去旧岁", "除掉杂草", "消除疲劳"], c: 0 },
+        { q: "除夕也被称为什么？", a: ["大年初一", "大年三十", "元旦"], c: 1 },
+        { q: "根据文件，除夕是具有什么特殊意义的日子？", a: ["旅游度假", "独自静思", "阖家团圆、祭祀祖先"], c: 2 },
+        { q: "除夕之日，民间祭祖通常准备哪些祭品？", a: ["只有水果", "年糕、三牲饭菜、三茶五酒", "鲜花与面包"], c: 1 },
+        { q: "“团圆饭”又被称为什么？", a: ["迎春宴", "年夜饭", "庆功酒"], c: 1 },
+        { q: "团圆饭中，“鸡”通常寓意着什么？", a: ["有计", "吉祥如意", "健康"], c: 0 },
+        { q: "团圆饭中的“鱼”寓意着什么？", a: ["鱼跃龙门", "年年有余", "顺风顺水"], c: 1 },
+        { q: "吃莲藕是为了求得新年什么样的吉利寓意？", a: ["身体健康", "步步高升", "寓意聪明"], c: 2 },
+        { q: "传说中，“团圆饭”这个名字是谁取的？", a: ["员外", "老厨师", "独生子"], c: 1 },
+        { q: "团圆饭传说中，厨师把食材堆在一块炒称为什么？", a: ["大杂烩", "团圆饭", "全家福"], c: 1 },
+        { q: "守岁的俗名又叫什么？", a: ["熬年", "庆年", "祭年"], c: 0 },
+        { q: "年长者守岁在习俗中包含什么意思？", a: ["辞旧岁、珍爱光阴", "延长寿命", "祈求财运"], c: 0 },
+        { q: "年轻人守岁是为了什么？", a: ["通宵玩耍", "延长父母寿命", "锻炼身体"], c: 1 },
+        { q: "守岁的习俗最早在哪个朝代就有记载？", a: ["唐朝", "西晋", "秦朝"], c: 1 },
+        { q: "传说中，怪兽“年”什么时候会出现？", a: ["除夕晚上", "初一早上", "正月十五"], c: 0 },
+        { q: "人们最初为了躲避“年”，在大年三十晚上会？", a: ["打猎", "关门坐等天亮", "上山"], c: 1 },
+        { q: "传说中，“年”最怕什么？", a: ["水", "红、光和响声", "火"], c: 1 },
+        { q: "爆竹声最早是怎么产生的？", a: ["火药", "燃烧竹子", "敲锣"], c: 1 },
+        { q: "“一夜连双岁，五更分二年”是指？", a: ["吃鱼", "守岁", "穿新衣"], c: 1 },
+        { q: "受中华文化影响，除夕也是谁的传统节日？", a: ["亚洲人", "世界各地华人", "所有人"], c: 1 },
+        { q: "春节的原名是什么？", a: ["元旦", "端午", "清明"], c: 0 },
+        { q: "“元旦”中的“元”字本意是什么？", a: ["开始", "头", "第一"], c: 1 },
+        { q: "正月初一早上的爆竹叫？", a: ["开门炮仗", "关门炮", "震天雷"], c: 0 },
+        { q: "碎红满地的景象称为什么？", a: ["满堂红", "落地花", "红地毯"], c: 0 },
+        { q: "正月初一第一顿饭通常吃？", a: ["火锅", "吃斋", "面条"], c: 1 },
+        { q: "吃斋寓意把什么“吃掉”？", a: ["霉运", "灾难", "贫穷"], c: 1 },
+        { q: "长辈给晚辈的红包叫？", a: ["压岁钱", "利是", "见面礼"], c: 0 },
+        { q: "初一遇到熟人一定要？", a: ["握手", "互相祝福", "送礼"], c: 1 },
+        { q: "正月初三是什么日子？", a: ["老鼠娶新娘", "迎财神", "祭天"], c: 0 },
+        { q: "“老鼠分钱”要撒什么？", a: ["糖果", "盐与米", "硬币"], c: 1 }
+    ];
+
+    let current = 0, score = 0;
+    const qText = document.getElementById('q-text');
+    const optBox = document.getElementById('options-box');
+    const feedback = document.getElementById('q-feedback');
+    const nextBtn = document.getElementById('next-q-btn');
+
+    function load() {
+        const item = data[current];
+        qText.innerText = (current + 1) + ". " + item.q;
+        optBox.innerHTML = '';
+        item.a.forEach((a, i) => {
+            const b = document.createElement('button');
+            b.innerText = a;
+            b.style.cssText = "padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: white; cursor: pointer; text-align: left;";
+            b.onclick = () => {
+                if (nextBtn.style.display === 'block') return;
+                if (i === item.c) {
+                    score++;
+                    feedback.innerText = "正确！✅";
+                    feedback.style.background = "#e8f5e9";
+                } else {
+                    feedback.innerText = "错误，正确答案是：" + item.a[item.c];
+                    feedback.style.background = "#ffebee";
+                }
+                feedback.style.display = 'block';
+                nextBtn.style.display = 'block';
+            };
+            optBox.appendChild(b);
+        });
+        feedback.style.display = 'none';
+        nextBtn.style.display = 'none';
+    }
+
+    nextBtn.onclick = () => {
+        current++;
+        if (current < data.length) load();
+        else {
+            document.getElementById('quiz-body').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('final-score-val').innerText = score;
+        }
+    };
+    load();
+})();
+</script>
